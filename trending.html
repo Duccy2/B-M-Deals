@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trending - B&amp;M Deal Finder</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner">
+    <div class="banner-top">
+      <div class="brand-row">
+       <div>
+		  <h1>B&amp;M Deal Finder</h1>
+          <div class="tagline">Live prices, pulled straight from the source.</div>
+          <div style="color:red" class="tagline">Coming soon: Stock status</div>
+        </div>
+      </div>
+      <div class="updated-chip">Updated 25 Dec 2026, 17:21</div>
+    </div>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track">★ WELCOME TO B&amp;M DEAL FINDER ★ PRICES PULLED STRAIGHT FROM THE SOURCE ★ BOOKMARK THIS PAGE ★ REFRESHED EVERY DAY ~ISH~ ★ HAPPY BARGAIN HUNTING ★</div>
+  </div>
+
+  <div class="navbar"><a class="nav-btn" href="index.html">Home</a><a class="nav-btn" href="under1.html">Under &pound;1</a><a class="nav-btn" href="pct-off.html">Biggest % Off</a><a class="nav-btn" href="savings.html">Biggest &pound; Savings</a><a class="nav-btn" href="latest.html">Latest Savings</a><a class="nav-btn active" href="trending.html">Trending</a><a class="nav-btn" href="search.html">Search</a></div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>Trending</h2></div>
+    <div class="panel-body">
+      <p class="page-intro">Products B&amp;M's own site is currently featuring as trending.</p>
+      <div class="controls">
+        
+        <select class="xp-select" id="categorySelect">
+          <option value="">All categories</option>
+        </select>
+        <div class="filter-group">
+          <label>Price</label>
+          <input type="number" class="num-input" id="minPrice" placeholder="Min £" min="0" step="0.01">
+          <span>&ndash;</span>
+          <input type="number" class="num-input" id="maxPrice" placeholder="Max £" min="0" step="0.01">
+        </div>
+        <div class="filter-group">
+          <label>% Off</label>
+          <input type="number" class="num-input" id="minPct" placeholder="Min %" min="0" max="100" step="1">
+          <span>&ndash;</span>
+          <input type="number" class="num-input" id="maxPct" placeholder="Max %" min="0" max="100" step="1">
+        </div>
+        <button class="reset-btn" id="resetFiltersBtn">Reset filters</button>
+      </div>
+      <p class="result-count" id="resultCount"></p>
+      <div class="grid" id="grid"></div>
+      <div class="pagination">
+        <button class="pg-btn" id="prevBtn">&larr; Prev</button>
+        <span id="pageIndicator">Page 1</span>
+        <button class="pg-btn" id="nextBtn">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+  <script>
+    var PRODUCTS = [{"title": "Snow Globe Candle - Green", "brand": null, "category": "Christmas", "type": "A/W Seasonal", "code": "411849", "url": "https://www.bmstores.co.uk/products/snow-globe-candle-green-4118493", "image": "https://cdn.bmstores.co.uk/images/hpcProductImage/imgTeaserBox/411849-snowglobe-candle-2.jpg", "sell": 2.0, "last": 4.0, "rrp": 0.0, "stockMsg": "Hurry Low Stock", "flashLabel": null, "roundel": "", "sale": true, "newArrival": false, "specialBuy": false, "blackFriday": false, "topTrending": true, "was": 4.0, "discountPct": 50.0, "savingsAbs": 2.0, "saleFlag": false, "promoLabel": null}, {"title": "Candy Cane Path Lights 4pk", "brand": null, "category": "Christmas", "type": "A/W Seasonal", "code": "426181", "url": "https://www.bmstores.co.uk/products/candy-cane-path-lights-4pk-426181", "image": "https://cdn.bmstores.co.uk/images/hpcProductImage/imgTeaserBox/426181-candy-cane-path-lights-4pk.jpg", "sell": 6.0, "last": 12.0, "rrp": 0.0, "stockMsg": "Hurry Low Stock", "flashLabel": null, "roundel": "", "sale": true, "newArrival": false, "specialBuy": false, "blackFriday": false, "topTrending": true, "was": 12.0, "discountPct": 50.0, "savingsAbs": 6.0, "saleFlag": false, "promoLabel": null}, {"title": "Ninja CRISPi 4-in-1 Portable Air Fryer", "brand": null, "category": "Electrical", "type": null, "code": "440062", "url": "https://www.bmstores.co.uk/products/ninja-crispi-4-in-1-portable-air-fryer-440062", "image": "https://cdn.bmstores.co.uk/images/hpcProductImage/imgTeaserBox/440062-ninja-crispi-4-in-1-portable-air-fryer-stone-6.jpg", "sell": 99.0, "last": 109.0, "rrp": 149.99, "stockMsg": "Hurry Low Stock", "flashLabel": null, "roundel": "", "sale": true, "newArrival": false, "specialBuy": false, "blackFriday": false, "topTrending": true, "was": 109.0, "discountPct": 9.2, "savingsAbs": 10.0, "saleFlag": false, "promoLabel": null}, {"title": "Cocktail Tong with 3D Cherry Motif", "brand": null, "category": "Home & Furniture", "type": null, "code": "436735", "url": "https://www.bmstores.co.uk/products/cocktail-tong-with-3d-cherry-motif-436735", "image": "https://cdn.bmstores.co.uk/images/hpcProductImage/imgTeaserBox/436735-cocktail-tong-with-3d-motif.jpg", "sell": 2.5, "last": 0.0, "rrp": 0.0, "stockMsg": null, "flashLabel": null, "roundel": "", "sale": false, "newArrival": false, "specialBuy": false, "blackFriday": false, "topTrending": true, "was": 0.0, "discountPct": null, "savingsAbs": null, "saleFlag": false, "promoLabel": null}];
+    initCatalog(PRODUCTS, { starburstMode: "pct" });
+  </script>
+
+  <footer class="foot">Tracking <span class="hit-counter">009800</span> products right now &middot; not affiliated with B&amp;M</footer>
+
+</div>
+
+</body>
+</html>
